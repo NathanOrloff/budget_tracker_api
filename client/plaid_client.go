@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/plaid/plaid-go/v3/plaid"
+	"github.com/plaid/plaid-go/v48/plaid"
 )
 
 type PlaidClient struct {
@@ -51,8 +51,8 @@ func (p *PlaidClient) CreateLinkToken(ctx context.Context, userID string) (strin
 		constants.APP_NAME,
 		"en",
 		countryCodes,
-		user,
 	)
+	request.SetUser(user)
 
 	// if redirectUri != "" {
 	// 	request.SetRedirectUri(redirectUri)
