@@ -66,18 +66,21 @@ func NewAppService() (*AppService, error) {
 
 func (a *AppService) CreateLinkToken(ctx context.Context) (string, error) {
 	op := "CreateLinkToken"
+	
+	// disable registration
+	return "", fmt.Errorf("%s: registration is currently disabled", op)
 
-	userID := utils.GetUIDFromCtx(ctx)
-	if userID == "" {
-		return "", fmt.Errorf("%s: Invalid userID", op)
-	}
+	// userID := utils.GetUIDFromCtx(ctx)
+	// if userID == "" {
+	// 	return "", fmt.Errorf("%s: Invalid userID", op)
+	// }
 
-	token, err := a.plaidClient.CreateLinkToken(ctx, userID)
-	if err != nil {
-		return "", fmt.Errorf("%s: %w", op, err)
-	}
+	// token, err := a.plaidClient.CreateLinkToken(ctx, userID)
+	// if err != nil {
+	// 	return "", fmt.Errorf("%s: %w", op, err)
+	// }
 
-	return token, nil
+	// return token, nil
 }
 
 func (a *AppService) ExchangePublicToken(ctx context.Context, publicToken string, institution_name string) error {
